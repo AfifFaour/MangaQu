@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }) => {
     return () => api.interceptors.response.eject(interceptor);
   }, []);
 
-    const login = useCallback(async (email, password) => {
+  const login = useCallback(async (email, password) => {
     try {
       setError(null);
       setLoading(true);
@@ -117,7 +117,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-    const register = useCallback(async (username, email, password) => {
+  const register = useCallback(async (username, email, password) => {
     try {
       setError(null);
       setLoading(true);
@@ -192,7 +192,6 @@ export const AuthLoading = ({ children, fallback = null }) => {
   }
   return children;
 };
-
 
 export const ProtectedRoute = ({
   children,
