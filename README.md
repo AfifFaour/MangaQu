@@ -60,7 +60,7 @@ The frontend uses React Router for navigation and a service layer to communicate
 ## Run locally
 
 ### Requirements
-- Node.js 16 or later
+- Node.js 18 or later
 - npm
 - MySQL
 - Any external services required by your local configuration
