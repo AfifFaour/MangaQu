@@ -1,7 +1,6 @@
-// client/src/Components/mangaReader.js
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import api, { chapterAPI, volumeAPI } from "../../services/Api"; // ✅ make sure path matches your project
+import api, { chapterAPI, volumeAPI } from "../../services/Api";
 import { useAuth } from "../../context/AuthContext";
 import "../../styles/Reader.css";
 
@@ -13,8 +12,6 @@ const Reader = () => {
   const { isAuthenticated, getToken } = useAuth();
 
   const safeMangaId = useMemo(() => (mangaId ? String(mangaId) : ""), [mangaId]);
-
-  // ✅ determine mode
   const isVolumeMode = useMemo(() => !!volumeId, [volumeId]);
   const activeId = useMemo(() => String(volumeId || chapterId || ""), [volumeId, chapterId]);
 
@@ -23,8 +20,6 @@ const Reader = () => {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // UI options
   const [menuOpen, setMenuOpen] = useState(true);
   const [viewMode, setViewMode] = useState("long"); // "long" | "paged"
   const [fitWidth, setFitWidth] = useState(true);
@@ -32,12 +27,8 @@ const Reader = () => {
   const [bottomProgress, setBottomProgress] = useState(true);
 
   const totalPages = pages.length;
-
-  // Refs for long strip scrolling
   const pageRefs = useRef([]);
   const observerRef = useRef(null);
-
-  // throttling saves
   const saveTimerRef = useRef(null);
   const lastSavedRef = useRef({ chapterId: null, page: null });
 
@@ -48,10 +39,6 @@ const Reader = () => {
       return false;
     }
   }, [isAuthenticated, getToken]);
-
-  // -----------------------------
-  // Helpers
-  // -----------------------------
   const clampPage = (n) => {
     const x = Number(n);
     if (!Number.isFinite(x)) return 1;
@@ -77,10 +64,6 @@ const Reader = () => {
 
   const goPrev = () => scrollToPage(currentPage - 1);
   const goNext = () => scrollToPage(currentPage + 1);
-
-  // -----------------------------
-  // Fetch pages (chapter OR volume)
-  // -----------------------------
   useEffect(() => {
     const fetchPages = async () => {
       if (!activeId) {
@@ -134,12 +117,9 @@ const Reader = () => {
     fetchPages();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId, isVolumeMode]);
-
-  // -----------------------------
-  // ✅ Save reading progress (ONLY CHAPTERS)
-  // -----------------------------
+  // Save reading progress for chapters only
   useEffect(() => {
-    if (isVolumeMode) return; // ✅ skip volumes for now
+    if (isVolumeMode) return; // Volume progress is not tracked yet
     if (!loggedIn) return;
     if (!safeMangaId || !activeId) return;
     if (!totalPages) return;
@@ -174,10 +154,6 @@ const Reader = () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
   }, [currentPage, totalPages, loggedIn, safeMangaId, activeId, getToken, isVolumeMode]);
-
-  // -----------------------------
-  // Keyboard navigation
-  // -----------------------------
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === "Escape" && safeMangaId) navigate(`/manga/${safeMangaId}`);
@@ -195,10 +171,6 @@ const Reader = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewMode, currentPage, safeMangaId, totalPages]);
-
-  // -----------------------------
-  // Preload next/prev image
-  // -----------------------------
   useEffect(() => {
     const nextUrl = pages[currentPage]?.imageUrl;
     const prevUrl = pages[currentPage - 2]?.imageUrl;
@@ -212,10 +184,6 @@ const Reader = () => {
       img.src = prevUrl;
     }
   }, [currentPage, pages]);
-
-  // -----------------------------
-  // Long strip: track current page using IntersectionObserver
-  // -----------------------------
   useEffect(() => {
     if (viewMode !== "long") return;
     if (!totalPages) return;
@@ -254,10 +222,6 @@ const Reader = () => {
     return () => obs.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewMode, totalPages, pages]);
-
-  // -----------------------------
-  // UI states
-  // -----------------------------
   if (loading) return <div className="reader-loading">Loading...</div>;
 
   if (error) {

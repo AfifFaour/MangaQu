@@ -12,13 +12,11 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 
-  // important for remote DBs
   connectTimeout: 30000,
 
-  // Railway proxy often requires SSL
+  // Enable SSL for hosted database connections.
   ssl: { rejectUnauthorized: false },
 
-  // keepalive helps with proxies
   enableKeepAlive: true,
   keepAliveInitialDelay: 0,
 });

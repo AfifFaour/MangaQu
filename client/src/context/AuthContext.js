@@ -1,4 +1,3 @@
-// src/context/AuthContext.js
 import React, { createContext, useState, useContext, useEffect, useCallback } from "react";
 import api, { authAPI } from "../services/Api";
 import LoginService from "../services/LoginService";
@@ -35,7 +34,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  // Init: verify token if exists
+  // Restore the session when the provider mounts
   useEffect(() => {
     const init = async () => {
       try {
@@ -46,7 +45,7 @@ export const AuthProvider = ({ children }) => {
           return;
         }
 
-        // ✅ verify token with backend
+        // Validate the stored token with the API
         const res = await authAPI.verify();
         if (res.data?.valid) {
           setUser(res.data.user || null);
@@ -55,7 +54,7 @@ export const AuthProvider = ({ children }) => {
           setUser(null);
         }
       } catch (e) {
-        // token invalid/expired
+        // Clear expired or invalid credentials
         LoginService.logout();
         setUser(null);
       } finally {
@@ -67,7 +66,7 @@ export const AuthProvider = ({ children }) => {
     init();
   }, []);
 
-  // Axios response global handling (optional but useful)
+  // Clear the session when the API rejects authentication
   useEffect(() => {
     const interceptor = api.interceptors.response.use(
       (r) => r,
@@ -89,7 +88,6 @@ export const AuthProvider = ({ children }) => {
     return () => api.interceptors.response.eject(interceptor);
   }, []);
 
-  // Login
   const login = useCallback(async (email, password) => {
     try {
       setError(null);
@@ -104,7 +102,7 @@ export const AuthProvider = ({ children }) => {
         return { success: false };
       }
 
-      // ✅ store token in cookie (NOT localStorage)
+      // Store the token using the cookie-based login service
       LoginService.setToken(token);
       setUser(userData || null);
 
@@ -119,7 +117,6 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  // Register
   const register = useCallback(async (username, email, password) => {
     try {
       setError(null);
@@ -187,7 +184,7 @@ export const AuthProvider = ({ children }) => {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
-// Loading wrapper (unchanged behavior)
+// Render children after authentication initialization
 export const AuthLoading = ({ children, fallback = null }) => {
   const { loading, initialized } = useAuth();
   if (loading || !initialized) {
@@ -196,7 +193,6 @@ export const AuthLoading = ({ children, fallback = null }) => {
   return children;
 };
 
-// Protected route (unchanged behavior)
 export const ProtectedRoute = ({
   children,
   requireAuth = true,
