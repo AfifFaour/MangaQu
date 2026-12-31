@@ -184,7 +184,7 @@ export const AuthProvider = ({ children }) => {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
-// Expose authentication state and actions
+// Render children after authentication initialization
 export const AuthLoading = ({ children, fallback = null }) => {
   const { loading, initialized } = useAuth();
   if (loading || !initialized) {
