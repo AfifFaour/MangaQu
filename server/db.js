@@ -12,12 +12,12 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 
-    connectTimeout: 30000,
+  connectTimeout: 30000,
 
   // Enable SSL for hosted database connections.
   ssl: { rejectUnauthorized: false },
 
-    enableKeepAlive: true,
+  enableKeepAlive: true,
   keepAliveInitialDelay: 0,
 });
 
