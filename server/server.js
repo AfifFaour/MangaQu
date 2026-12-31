@@ -53,7 +53,6 @@ const db = mysql.createPool({
   keepAliveInitialDelay: 0,
 });
 
-// test connection once on startup
 (async () => {
   try {
     const conn = await db.getConnection();
@@ -655,7 +654,6 @@ app.post("/api/chapters/:chapterId/view", optionalAuth, async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // ensure chapter exists + get manga_id
     const [chapRows] = await conn.query("SELECT id, manga_id FROM chapters WHERE id = ? LIMIT 1", [
       chapterId,
     ]);
@@ -665,7 +663,6 @@ app.post("/api/chapters/:chapterId/view", optionalAuth, async (req, res) => {
     }
     const mangaId = Number(chapRows[0].manga_id);
 
-    // check if already counted in window
     let existsSql, existsParams;
     if (userId) {
       existsSql = `
@@ -691,7 +688,6 @@ app.post("/api/chapters/:chapterId/view", optionalAuth, async (req, res) => {
       return res.json({ ok: true, counted: false });
     }
 
-    // store view event
     await conn.query(
       `
       INSERT INTO chapter_views (chapter_id, user_id, session_id, ip, user_agent, viewed_at)
@@ -700,13 +696,11 @@ app.post("/api/chapters/:chapterId/view", optionalAuth, async (req, res) => {
       [chapterId, userId, sessionId, ip, ua]
     );
 
-    // increment chapter view_count
     await conn.query(
       "UPDATE chapters SET view_count = COALESCE(view_count,0) + 1, updated_at = NOW() WHERE id = ?",
       [chapterId]
     );
 
-    // optional: increment manga total views too
     if (mangaId) {
       await conn.query(
         "UPDATE manga SET views = COALESCE(views,0) + 1, updated_at = NOW() WHERE id = ?",
