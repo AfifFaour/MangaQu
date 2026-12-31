@@ -1,127 +1,78 @@
-# MangaQu 📚
+# MangaQu
 
-> A full-stack manga reading platform built with **React**, **Node.js/Express**, **Sequelize**, and **MySQL**.
+A full-stack manga reading platform built with React, Node.js, Express, Sequelize, and MySQL.
 
-## 🌐 Live Demo
+[Live demo](https://afiffaour.github.io/MangaQu/) · [Source code](https://github.com/AfifFaour/MangaQu)
 
-**[Open MangaQu Demo](https://afiffaour.github.io/MangaQu/)**
+> The GitHub Pages deployment hosts the frontend. Features that depend on the backend, database, authentication, or external services require the production API to be available.
 
-The frontend is deployed with **GitHub Pages** and connects to the MangaQu backend API hosted on Render.
+## Overview
 
-> **Demo note:** Some features that require the backend, database, authentication, or external services may depend on the production API being available.
+MangaQu brings manga discovery, reading, and account management into one responsive application. It includes a dedicated chapter reader and administrative tools for managing users and manga content.
 
-## ✨ Features
+## Features
 
-### 👤 Users
-- Browse manga by newest, updated, type, and genre
-- Search and view manga details
-- Read manga chapters through a dedicated reader
-- Register and log in
-- Manage a personal profile
-- Add manga to favourites
-- Track reading history and continue reading
-- Responsive interface
+**Reader experience**
+- Browse manga by latest releases, updates, genres, and types.
+- Search titles and view detailed manga pages.
+- Read chapters in a dedicated reader.
+- Save favourites and track reading history.
+- Manage a personal profile.
 
-### 🛠️ Administration
-- Protected administrator routes
-- User management
-- Manga management
-- Chapter/content management
+**Administration**
+- Protected administrator routes.
+- User and manga management.
+- Chapter and content management.
 
-## 🧱 Architecture
+## Technology
 
-```text
-MangaQu/
-├── client/                 # React frontend
-│   ├── public/
-│   └── src/
-│       ├── Components/     # Reusable UI and reader components
-│       ├── context/        # Shared application state
-│       ├── hooks/          # Reusable React hooks
-│       ├── pages/          # Application screens/routes
-│       ├── services/       # API/service layer
-│       ├── styles/
-│       └── utils/
-│
-└── server/                 # Node.js / Express backend
-    ├── Assets/
-    ├── Config/
-    ├── db.js
-    ├── server.js
-    └── package.json
-```
+| Area | Stack |
+|---|---|
+| Frontend | React 19, React Router, Material UI, JavaScript, CSS |
+| API | Node.js, Express |
+| Data | MySQL, Sequelize |
+| Authentication & security | JWT-related authentication, bcryptjs, validation and security middleware |
+| Supporting services | Cloudinary, Redis, Nodemailer |
+| Testing | Jest, Supertest |
 
-### Request flow
+## Architecture
 
 ```text
-React Client
-     │
-     │ HTTP / REST API
-     ▼
-Node.js + Express
-     │
-     ├── Authentication / authorization
-     ├── Validation / middleware
-     ├── Application logic
-     │
-     ▼
+React application
+      │
+      │ HTTP / REST
+      ▼
+Express API
+      │
+      ├── Authentication and authorization
+      ├── Validation and middleware
+      └── Application logic
+      │
+      ▼
 Sequelize ORM
-     │
-     ▼
-MySQL Database
+      │
+      ▼
+MySQL
 ```
 
-The React application uses React Router for navigation and a dedicated service layer for communication with the backend API.
+The frontend uses React Router for navigation and a service layer to communicate with the API.
 
-## 🛠️ Tech Stack
+## Run locally
 
-### Frontend
-- React 19
-- React Router DOM 7
-- Material UI 7
-- Lucide React
-- Axios
-- JavaScript / CSS
-
-### Backend
-- Node.js
-- Express 4
-- Sequelize
-- MySQL / MySQL2
-- JWT/session authentication dependencies
-- bcryptjs
-- Joi / Express Validator
-- Helmet
-- CORS
-- Rate limiting
-
-### Supporting Services
-- Cloudinary
-- Redis
-- Nodemailer
-
-### Testing / Development
-- Jest
-- Supertest
-- Nodemon
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 16+
+### Requirements
+- Node.js 18 or later
 - npm
 - MySQL
-- Any external services required by your local configuration, such as Cloudinary, Redis, or email delivery
+- Any external services required by your local configuration
 
-### 1. Clone the repository
+### Setup
 
 ```bash
 git clone https://github.com/AfifFaour/MangaQu.git
 cd MangaQu
 ```
 
-### 2. Install the client
+Install and start the frontend:
 
 ```bash
 cd client
@@ -129,9 +80,7 @@ npm install
 npm start
 ```
 
-### 3. Install and run the server
-
-Open another terminal:
+In a second terminal, install and start the backend:
 
 ```bash
 cd server
@@ -139,63 +88,23 @@ npm install
 npm run dev
 ```
 
-The server also provides the following project scripts where configured:
+### Configuration
 
-```bash
-npm start
-npm run migrate
-npm run seed
+Create the local environment configuration expected by the client and server. Configure the database and any required external services using your own credentials.
+
+Never commit API keys, database passwords, JWT secrets, or production credentials. Check the package scripts and current server configuration before running optional migration or seed commands.
+
+## Repository layout
+
+```text
+client/   React application, pages, components, hooks and styles
+server/   Express API, database configuration and backend assets
 ```
 
-### 4. Environment configuration
+## Project context
 
-Create the required local `.env` files using the variable names expected by the current application configuration.
+MangaQu was developed as a university senior project to practise full-stack application development, REST API integration, relational data modelling, authentication, responsive interface development, and deployment.
 
-**Never commit real passwords, API keys, database credentials, JWT secrets, or other private values to GitHub.**
+## Author
 
-### 5. Database
-
-Create the MySQL database required by the server and configure the connection using your local credentials. Run the project's migration/seed scripts when required by the current database setup.
-
-## 📜 Application Routes
-
-The application includes routes for:
-
-- Home and manga discovery
-- Newest / updated manga
-- Genres and types
-- Manga details
-- Chapter reading
-- Authentication
-- User profile
-- Favourites
-- Reading history
-- Dashboard functionality
-- Administration and user/manga management
-
-## 🔐 Security
-
-The backend includes authentication/authorization dependencies and common security middleware such as password hashing, request validation, security headers, CORS configuration, and rate limiting.
-
-Before deployment, verify that:
-
-1. Production secrets are stored outside the repository.
-2. `.env` files containing secrets are ignored by Git.
-3. Any credentials previously committed to Git history have been rotated.
-4. Database accounts use appropriate permissions.
-5. CORS and other security settings are configured for the production environment.
-
-
-## 🎓 Project Context
-
-MangaQu was developed as a university senior project to demonstrate full-stack web development, REST API integration, relational database design, authentication, responsive UI development, and software engineering practices.
-
-## 👤 Author
-
-**Afif Faour**
-
-- GitHub: https://github.com/AfifFaour
-
-## 📄 License
-
-This project is intended primarily for educational and portfolio purposes.
+**Afif Faour** · [GitHub](https://github.com/AfifFaour)
