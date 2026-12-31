@@ -117,9 +117,9 @@ const Reader = () => {
     fetchPages();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId, isVolumeMode]);
-  // ✅ Save reading progress (ONLY CHAPTERS)
+  // Save reading progress for chapters only
   useEffect(() => {
-    if (isVolumeMode) return; // ✅ skip volumes for now
+    if (isVolumeMode) return; // Volume progress is not tracked yet
     if (!loggedIn) return;
     if (!safeMangaId || !activeId) return;
     if (!totalPages) return;
